@@ -48,6 +48,7 @@ Uppsala
 Wahre
 WebAssembly
 Yadav
+Zensical
 codecov
 config
 dropin
