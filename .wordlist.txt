@@ -6,6 +6,7 @@ Cormac
 Dahlö
 Dardel
 Das
+DotMatrix
 Erdmann
 Frans
 HPC
@@ -28,6 +29,8 @@ PRAO
 Pavlin
 Pelle
 Rackham
+RibiClasses
+RibiLibraries
 Richel
 Richel's
 Richèl
