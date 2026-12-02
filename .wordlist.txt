@@ -79,3 +79,8 @@ webpage
 wordlist
 yml
 Ångström
+DS
+NDS
+Spass
+VCL
+programmieren
