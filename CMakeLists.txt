@@ -54,6 +54,7 @@ if(NOT EMSCRIPTEN)
   find_package(Boost REQUIRED COMPONENTS unit_test_framework)
   add_executable(das_wahre_schlagerfest_test
     daswahreschlagerfesttile_test.cpp
+    daswahreschlagerfestterminal_test.cpp
     daswahreschlagerfestwidget_test.cpp
     main_test.cpp
   )

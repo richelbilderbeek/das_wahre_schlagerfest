@@ -20,7 +20,6 @@ struct MenuDialog
   std::string GetHelp() const;
 
   std::string GetVersion() const;
-  std::vector<std::string> GetVersionHistory() const;
 };
 
 } //~namespace dws

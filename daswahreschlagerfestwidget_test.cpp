@@ -79,3 +79,72 @@ BOOST_AUTO_TEST_CASE(dws_widget_removes_rising_diagonal_from_third_row)
   };
   BOOST_CHECK(widget.GetTiles() == expected);
 }
+
+BOOST_AUTO_TEST_CASE(dws_widget_removes_horizontal_three)
+{
+  //The first tile is a beer, that lands in the middle of the bottom row
+  const Tile e = Tile::empty;
+  const Tile b = Tile::beer;
+  TestDisplay display;
+  Widget widget(&display, 5, 3);
+  widget.SetTiles({ {e, e, e, e, e}, {e, e, e, e, e}, {b, b, e, e, e} });
+  //Move down two rows, then drop
+  for (int i = 0; i != 3; ++i) widget.PressKey(Key::down);
+  const std::vector<Tile> empty_row(5, e);
+  BOOST_CHECK(widget.GetTiles()[2] == empty_row);
+}
+
+BOOST_AUTO_TEST_CASE(dws_widget_removes_vertical_three)
+{
+  const Tile e = Tile::empty;
+  const Tile b = Tile::beer;
+  TestDisplay display;
+  Widget widget(&display, 5, 4);
+  widget.SetTiles({ {e, e, e, e, e}, {e, e, e, e, e}, {e, e, b, e, e}, {e, e, b, e, e} });
+  //Move down one row, then drop
+  for (int i = 0; i != 2; ++i) widget.PressKey(Key::down);
+  const std::vector<std::vector<Tile>> expected(4, std::vector<Tile>(5, e));
+  BOOST_CHECK(widget.GetTiles() == expected);
+}
+
+BOOST_AUTO_TEST_CASE(dws_widget_removes_falling_diagonal_and_lets_tiles_fall)
+{
+  //The beer lands at (2, 1), completing the diagonal to (4, 3).
+  //The bratwurst on top of the removed beer at (3, 2) falls down
+  const Tile e = Tile::empty;
+  const Tile b = Tile::beer;
+  const Tile w = Tile::bratwurst;
+  TestDisplay display;
+  Widget widget(&display, 5, 4);
+  widget.SetTiles(
+    {
+      {e, e, e, e, e},
+      {e, e, e, w, e},
+      {e, e, w, b, e},
+      {e, e, w, w, b}
+    }
+  );
+  //Move down one row, then drop
+  for (int i = 0; i != 2; ++i) widget.PressKey(Key::down);
+  const std::vector<std::vector<Tile>> expected{
+    {e, e, e, e, e},
+    {e, e, e, e, e},
+    {e, e, w, w, e},
+    {e, e, w, w, e}
+  };
+  BOOST_CHECK(widget.GetTiles() == expected);
+}
+
+BOOST_AUTO_TEST_CASE(dws_widget_uses_its_display)
+{
+  TestDisplay display;
+  TestDisplay other_display;
+  Widget w(&display);
+  w.SetDisplay(&other_display);
+  w.DoDisplay();
+  //The quit key is handled by the caller
+  const auto before = w.GetCursor();
+  w.PressKey(Key::quit);
+  BOOST_CHECK_EQUAL(w.GetCursor().x, before.x);
+  BOOST_CHECK_EQUAL(w.GetCursor().y, before.y);
+}
