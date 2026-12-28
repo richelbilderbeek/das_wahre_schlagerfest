@@ -3,7 +3,8 @@
 Das Wahre Schlagerfest is a Truly Fun Game with an Oktoberfest theme,
 programmed in C++ using Qt (see 'About the program' for more details).
 
-[Play it in your web browser](play.md)!
+[Play it in your web browser](play.md)
+or at [itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest)!
 
 ![Das Wahre Schlagerfest v4.0](screenshots/DasWahreSchlagerfest_4_0.png)
 
