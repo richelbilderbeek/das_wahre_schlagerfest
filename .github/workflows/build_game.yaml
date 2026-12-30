@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - run: sudo apt-get update
-      - run: sudo apt-get install --yes build-essential debhelper desktop-file-utils lintian qt6-base-dev libsfml-dev
+      - run: sudo apt-get install --yes build-essential debhelper desktop-file-utils lintian qt6-base-dev
 
       - run: desktop-file-validate debian/das-wahre-schlagerfest.desktop
       - run: dpkg-buildpackage --build=binary --no-sign

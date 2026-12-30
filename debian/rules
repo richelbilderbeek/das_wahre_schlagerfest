@@ -5,9 +5,10 @@ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 %:
 	dh $@ --buildsystem=qmake6
 
-# There is also a project file for the tests
+# There is also a project file for the tests.
+# Without joystick support, as systems have different versions of SFML
 override_dh_auto_configure:
-	dh_auto_configure -- das_wahre_schlagerfest.pro
+	dh_auto_configure -- das_wahre_schlagerfest.pro CONFIG+=no_joystick
 
 override_dh_auto_install:
 	install -D das_wahre_schlagerfest debian/das-wahre-schlagerfest/usr/games/das_wahre_schlagerfest

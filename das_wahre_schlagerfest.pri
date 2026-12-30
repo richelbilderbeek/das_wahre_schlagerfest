@@ -17,8 +17,9 @@ HEADERS += \
     daswahreschlagerfesttile.h \
     daswahreschlagerfestwidget.h
 
-# Joystick support is optional and desktop-only
-!wasm:!msvc {
+# Joystick support is optional and desktop-only.
+# Use CONFIG+=no_joystick to build without it
+!wasm:!msvc:!no_joystick {
   CONFIG += link_pkgconfig
   packagesExist(sfml-window) {
     PKGCONFIG += sfml-window

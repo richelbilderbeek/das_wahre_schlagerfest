@@ -25,7 +25,7 @@ make
 To build the Debian package:
 
 ```bash
-sudo apt install build-essential debhelper qt6-base-dev libsfml-dev pkgconf
+sudo apt install build-essential debhelper qt6-base-dev
 dpkg-buildpackage --build=binary --no-sign
 ```
 

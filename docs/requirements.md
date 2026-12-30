@@ -56,7 +56,7 @@ The requirements of these requirements.
 | R4.5 | At the end, the game shows 'Game over'. After that, any key except the arrow keys goes back to the menu | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L682), [2](screenshots/DasWahreSchlagerfest_5_1_game_over.png) |
 | R4.6 | 'About' shows the version of the game and its license | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L705) |
 | R4.7 | The image of the beer is AI generated, to prevent copyright issues | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L716), [2](screenshots/DasWahreSchlagerfest_5_1.png) |
-| R4.8 | The game can be controlled with a joystick too, in the desktop version for Linux | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L724) |
+| R4.8 | The game can be controlled with a joystick too, when [built on Linux with SFML](about.md#build) | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L724) |
 | R4.9 | The console version shows the game in the terminal, in which a human or the computer can play | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L774) |
 
 ## 5. Technical

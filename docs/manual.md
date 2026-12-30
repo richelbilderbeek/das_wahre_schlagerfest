@@ -18,7 +18,11 @@ This hardly ever happens: a computer never lost in 20 million random moves.
 
 ## Joystick
 
-The desktop version for Linux can be controlled with a joystick too:
+The game can be controlled with a joystick too,
+when you [build it yourself on Linux](about.md#build), with SFML.
+The downloads and the browser version do not support a joystick.
+
+How it works:
 move it to the left, right or down to move the tile.
 In the menu, move it up or down to select a button and press its first button.
 During a game, its first button goes back to the menu.
