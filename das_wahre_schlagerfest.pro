@@ -1,48 +1,28 @@
-# Qt Creator project of the graphical game, for Qt 6.
-#
-# Use a Desktop kit for the desktop version,
-# use a WebAssembly kit for the WebAssembly version.
-#
-# The console version and the tests are built by CMakeLists.txt only.
+# The game: use a Desktop kit for the desktop version,
+# use a WebAssembly kit for the browser version
+
+lessThan(QT_MAJOR_VERSION, 6): error("Das Wahre Schlagerfest needs Qt 6")
+
+QT += core gui widgets
 
 TARGET = das_wahre_schlagerfest
 TEMPLATE = app
-QT += core gui widgets
 CONFIG += c++17
 
-CONFIG(release, debug|release) {
-  DEFINES += NDEBUG
-}
-
-!wasm {
+!wasm:!msvc {
   # High warning levels
   QMAKE_CXXFLAGS += -Wall -Wextra -Wshadow -Wnon-virtual-dtor -pedantic -Werror
-
-  # Joystick support is optional and desktop-only
-  CONFIG += link_pkgconfig
-  packagesExist(sfml-window) {
-    PKGCONFIG += sfml-window
-    DEFINES += USE_SFML_FOR_JOYSTICK_SUPPORT
-  }
 }
 
+include(das_wahre_schlagerfest.pri)
+
+SOURCES += qtmain.cpp
+
 SOURCES += \
-    daswahreschlagerfestmenudialog.cpp \
-    daswahreschlagerfestterminal.cpp \
-    daswahreschlagerfesttile.cpp \
-    daswahreschlagerfestwidget.cpp \
     qtdaswahreschlagerfestmenudialog.cpp \
-    qtdaswahreschlagerfestwidget.cpp \
-    qtmain.cpp
+    qtdaswahreschlagerfestwidget.cpp
 
 HEADERS += \
-    daswahreschlagerfestcursor.h \
-    daswahreschlagerfestdisplay.h \
-    daswahreschlagerfestkey.h \
-    daswahreschlagerfestmenudialog.h \
-    daswahreschlagerfestterminal.h \
-    daswahreschlagerfesttile.h \
-    daswahreschlagerfestwidget.h \
     qtdaswahreschlagerfestmenudialog.h \
     qtdaswahreschlagerfestwidget.h
 

@@ -7,7 +7,8 @@
 #include "daswahreschlagerfestwidget.h"
 
 ribi::dws::Terminal::Terminal()
-  : m_auto_play{false}
+  : m_auto_play{false},
+    m_n_moves_left{0}
 {
 
 }
@@ -57,33 +58,20 @@ ribi::dws::Key ribi::dws::Terminal::RequestKey()
 {
   if (m_auto_play)
   {
-    switch((std::rand() >> 4) % 4)
-    {
-      default:
-      case 0: //Prefer downwards
-      case 1: return ribi::dws::Key::down;
-      case 2: return ribi::dws::Key::left;
-      case 3: return ribi::dws::Key::right;
-    }
+    if (m_n_moves_left == 0) return Key::quit;
+    --m_n_moves_left;
+    //Prefer downwards
+    const Key keys[] = { Key::down, Key::down, Key::left, Key::right };
+    return keys[(std::rand() >> 4) % 4];
   }
-  else
+  char c = '\0';
+  while (std::cin >> c)
   {
-    while (1)
-    {
-      char c = '\0';
-      std::cin >> c;
-
-      //End of input
-      if (!std::cin) return ribi::dws::Key::quit;
-
-      switch(c)
-      {
-        case 's': return ribi::dws::Key::down;
-        case 'a': return ribi::dws::Key::left;
-        case 'd': return ribi::dws::Key::right;
-        case 'q': return ribi::dws::Key::quit;
-        default: break;
-      }
-    }
+    if (c == 's') return Key::down;
+    if (c == 'a') return Key::left;
+    if (c == 'd') return Key::right;
+    if (c == 'q') return Key::quit;
   }
+  //End of input
+  return Key::quit;
 }

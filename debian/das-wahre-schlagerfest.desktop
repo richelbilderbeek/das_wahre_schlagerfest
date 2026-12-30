@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Das Wahre Schlagerfest
+GenericName=Oktoberfest game
+Comment=A Truly Fun Game with an Oktoberfest theme
+Exec=/usr/games/das_wahre_schlagerfest
+Icon=das-wahre-schlagerfest
+Terminal=false
+Categories=Game;BlocksGame;
+Keywords=Oktoberfest;beer;bratwurst;three;row;

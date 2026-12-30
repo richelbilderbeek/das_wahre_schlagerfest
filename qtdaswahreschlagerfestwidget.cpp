@@ -8,17 +8,14 @@
 #include <QPainter>
 #include <QTimer>
 
-#ifdef USE_SFML_FOR_JOYSTICK_SUPPORT
-#include <SFML/Window/Joystick.hpp>
-#endif // USE_SFML_FOR_JOYSTICK_SUPPORT
-
-ribi::dws::QtDwsWidget::QtDwsWidget(QWidget *parent)
-  : QWidget(parent),
+ribi::dws::QtDwsWidget::QtDwsWidget(const int n_columns, const int n_rows)
+  : QWidget(),
     m_beer(":/images/DasWahreSchlagerfestBeer.png"),
     m_bratwurst(":/images/DasWahreSchlagerfestBratwurst.png"),
     m_empty(":/images/DasWahreSchlagerfestSmiley.png"),
-    m_game(this),
-    m_timer_joystick{new QTimer(this)}
+    m_game(this, n_columns, n_rows),
+    //The button that has started the game may still be pressed
+    m_is_button_held{true}
 {
   assert(m_beer.width() == 102);
   assert(m_bratwurst.width() == 102);
@@ -27,12 +24,10 @@ ribi::dws::QtDwsWidget::QtDwsWidget(QWidget *parent)
   setFocusPolicy(Qt::StrongFocus);
   setWindowTitle("Das Wahre Schlagerfest");
 
-  #ifdef USE_SFML_FOR_JOYSTICK_SUPPORT
   //Timer for checking the joystick input
-  QObject::connect(m_timer_joystick,SIGNAL(timeout()),this,SLOT(OnJoystickCheck()));
-  m_timer_joystick->setInterval(100);
-  m_timer_joystick->start();
-  #endif // USE_SFML_FOR_JOYSTICK_SUPPORT
+  QTimer * const timer{std::make_unique<QTimer>(this).release()};
+  QObject::connect(timer, &QTimer::timeout, this, [this]() { OnJoystick(ReadJoystick()); });
+  timer->start(100);
 }
 
 void ribi::dws::QtDwsWidget::closeEvent(QCloseEvent * e)
@@ -48,29 +43,20 @@ void ribi::dws::QtDwsWidget::DoDisplay(const Widget& /* widget */)
 
 const QPixmap& ribi::dws::QtDwsWidget::GetPixmap(const Tile& tile) const noexcept
 {
-  switch (tile)
-  {
-    case Tile::beer     : return m_beer;
-    case Tile::bratwurst: return m_bratwurst;
-    default: break;
-  }
-  assert(tile == Tile::empty);
+  if (tile == Tile::beer) return m_beer;
+  if (tile == Tile::bratwurst) return m_bratwurst;
   return m_empty;
 }
 
 void ribi::dws::QtDwsWidget::keyPressEvent(QKeyEvent * e)
 {
-  switch (e->key())
-  {
-    case Qt::Key_Right:  Press(Key::right); return;
-    case Qt::Key_Down:   Press(Key::down); return;
-    case Qt::Key_Left:   Press(Key::left); return;
-    case Qt::Key_Escape: Press(Key::quit); return;
-    default: break;
-  }
+  if (e->key() == Qt::Key_Right) Press(Key::right);
+  else if (e->key() == Qt::Key_Down) Press(Key::down);
+  else if (e->key() == Qt::Key_Left) Press(Key::left);
+  else if (e->key() == Qt::Key_Escape) close();
   //When the game is over, any other key returns to the menu,
   //so that a player still holding an arrow key sees the game is over
-  if (m_game.IsGameOver()) close();
+  else if (m_game.IsGameOver()) close();
 }
 
 void ribi::dws::QtDwsWidget::OnChanged(const Widget& /* widget */)
@@ -78,29 +64,18 @@ void ribi::dws::QtDwsWidget::OnChanged(const Widget& /* widget */)
   update();
 }
 
-void ribi::dws::QtDwsWidget::OnJoystickCheck()
+void ribi::dws::QtDwsWidget::OnJoystick(const Joystick& joystick)
 {
-  #ifdef USE_SFML_FOR_JOYSTICK_SUPPORT
-  sf::Joystick::update();
-  const int joystick_index{0};
-  if (sf::Joystick::isConnected(joystick_index))
+  const bool is_pressed{joystick.is_button_pressed && !m_is_button_held};
+  m_is_button_held = joystick.is_button_pressed;
+  if (is_pressed)
   {
-    if (sf::Joystick::hasAxis(joystick_index, sf::Joystick::Axis::X))
-    {
-      const double dx{sf::Joystick::getAxisPosition(joystick_index, sf::Joystick::Axis::X)};
-      if (dx < -50.0) { Press(Key::left); }
-      if (dx >  50.0) { Press(Key::right); }
-    }
-    if (sf::Joystick::hasAxis(joystick_index, sf::Joystick::Axis::Y))
-    {
-      const double dy{sf::Joystick::getAxisPosition(joystick_index, sf::Joystick::Axis::Y)};
-      if (dy > 50.0) { Press(Key::down); }
-    }
-    if (sf::Joystick::isButtonPressed(joystick_index,0)) {
-      close();
-    }
+    close();
+    return;
   }
-  #endif // USE_SFML_FOR_JOYSTICK_SUPPORT
+  if (joystick.x < -min_joystick_move) Press(Key::left);
+  if (joystick.x > min_joystick_move) Press(Key::right);
+  if (joystick.y > min_joystick_move) Press(Key::down);
 }
 
 void ribi::dws::QtDwsWidget::paintEvent(QPaintEvent *)
@@ -138,7 +113,7 @@ void ribi::dws::QtDwsWidget::paintEvent(QPaintEvent *)
   {
     painter.fillRect(board,QColor(0,0,0,160));
     QFont font = painter.font();
-    font.setPixelSize(tile_size);
+    font.setPixelSize(std::min(tile_size, board.width() / 6));
     font.setBold(true);
     painter.setFont(font);
     painter.setPen(Qt::yellow);
@@ -151,11 +126,6 @@ void ribi::dws::QtDwsWidget::paintEvent(QPaintEvent *)
 
 void ribi::dws::QtDwsWidget::Press(const Key key)
 {
-  if (key == Key::quit)
-  {
-    close();
-    return;
-  }
   m_game.PressKey(key);
 }
 

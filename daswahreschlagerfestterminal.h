@@ -17,10 +17,13 @@ struct Terminal : public Display
   void Execute(Widget& widget);
 
   ribi::dws::Key RequestKey();
-  void SetAutoPlay(const bool auto_play) noexcept { m_auto_play = auto_play; }
-  private:
+  ///Let the computer do this number of moves, after which it quits.
+  ///Without this, it would play forever, as this game is hard to lose
+  void SetAutoPlay(const int n_moves) noexcept { m_auto_play = true; m_n_moves_left = n_moves; }
 
+  private:
   bool m_auto_play;
+  int m_n_moves_left;
 };
 
 } //~namespace dws

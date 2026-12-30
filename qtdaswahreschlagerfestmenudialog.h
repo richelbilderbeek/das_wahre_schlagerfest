@@ -1,32 +1,11 @@
-//---------------------------------------------------------------------------
-/*
-Das Wahre Schlagerfest, a simple game
-Copyright (C) 2003-2016 Richel Bilderbeek
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <http://www.gnu.org/licenses/>.
-*/
-//---------------------------------------------------------------------------
-//From http://www.richelbilderbeek.nl/GameDasWahreSchlagerfest.htm
-//---------------------------------------------------------------------------
 #ifndef QTDASWAHRESCHLAGERFESTMENUDIALOG_H
 #define QTDASWAHRESCHLAGERFESTMENUDIALOG_H
 
-
+#include <memory>
 
 #include <QDialog>
 
-class QTimer;
-
+#include "daswahreschlagerfestjoystick.h"
 
 namespace Ui {
   class QtDwsMenuDialog;
@@ -38,7 +17,7 @@ namespace dws {
 class QtMenuDialog : public QDialog
 {
   Q_OBJECT
-    
+
 public:
   explicit QtMenuDialog(QWidget *parent = nullptr);
   QtMenuDialog(const QtMenuDialog&) = delete;
@@ -47,7 +26,10 @@ public:
 
   ///Show the menu, in the way that suits the platform
   void ShowMenu();
-    
+
+  ///Respond to the joystick, called ten times per second
+  void OnJoystick(const Joystick& joystick);
+
 private slots:
   void on_button_start_clicked();
   void on_button_about_clicked();
@@ -56,13 +38,11 @@ private slots:
 protected:
   void keyPressEvent(QKeyEvent *) override;
 
-private slots:
-  void OnJoystickCheck();
-
 private:
-  Ui::QtDwsMenuDialog *ui;
+  std::unique_ptr<Ui::QtDwsMenuDialog> ui;
 
-  QTimer * const m_timer_joystick;
+  ///Was the button of the joystick pressed at the previous check?
+  bool m_is_button_held;
 };
 
 } //~namespace dws

@@ -2,12 +2,9 @@
 
 #include <QKeyEvent>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QScreen>
 #include <QTimer>
-
-#ifdef USE_SFML_FOR_JOYSTICK_SUPPORT
-#include <SFML/Window/Joystick.hpp>
-#endif //USE_SFML_FOR_JOYSTICK_SUPPORT
 
 #include "daswahreschlagerfestmenudialog.h"
 #include "qtdaswahreschlagerfestwidget.h"
@@ -15,8 +12,8 @@
 
 ribi::dws::QtMenuDialog::QtMenuDialog(QWidget *parent)
   : QDialog(parent),
-    ui(new Ui::QtDwsMenuDialog),
-    m_timer_joystick{new QTimer(this)}
+    ui(std::make_unique<Ui::QtDwsMenuDialog>()),
+    m_is_button_held{false}
 {
   ui->setupUi(this);
 
@@ -25,18 +22,14 @@ ribi::dws::QtMenuDialog::QtMenuDialog(QWidget *parent)
   ui->button_quit->hide();
   #endif // Q_OS_WASM
 
-  #ifdef USE_SFML_FOR_JOYSTICK_SUPPORT
   //Timer for checking the joystick input
-  QObject::connect(m_timer_joystick,SIGNAL(timeout()),this,SLOT(OnJoystickCheck()));
-  m_timer_joystick->setInterval(100);
-  m_timer_joystick->start();
-  #endif // USE_SFML_FOR_JOYSTICK_SUPPORT
+  QTimer * const timer{std::make_unique<QTimer>(this).release()};
+  QObject::connect(timer, &QTimer::timeout, this, [this]() { OnJoystick(ReadJoystick()); });
+  timer->start(100);
 }
 
-ribi::dws::QtMenuDialog::~QtMenuDialog()
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::dws::QtMenuDialog::~QtMenuDialog() = default;
 
 void ribi::dws::QtMenuDialog::keyPressEvent(QKeyEvent * e)
 {
@@ -53,13 +46,9 @@ void ribi::dws::QtMenuDialog::keyPressEvent(QKeyEvent * e)
 void ribi::dws::QtMenuDialog::on_button_start_clicked()
 {
   //Not modal and without exec(), as that blocks the WebAssembly version
-  QtDwsWidget * const d = new QtDwsWidget;
+  QtDwsWidget * const d{std::make_unique<QtDwsWidget>().release()};
   d->setAttribute(Qt::WA_DeleteOnClose);
-  QObject::connect(d,&QtDwsWidget::closed,this,[this]()
-    {
-      ShowMenu();
-    }
-  );
+  QObject::connect(d, &QtDwsWidget::closed, this, &QtMenuDialog::ShowMenu);
   hide();
   #ifdef Q_OS_WASM
   d->showFullScreen();
@@ -84,7 +73,7 @@ void ribi::dws::QtMenuDialog::ShowMenu()
 void ribi::dws::QtMenuDialog::on_button_about_clicked()
 {
   //open instead of exec, as exec blocks the WebAssembly version
-  QMessageBox * const d = new QMessageBox(this);
+  QMessageBox * const d{std::make_unique<QMessageBox>(this).release()};
   d->setAttribute(Qt::WA_DeleteOnClose);
   d->setWindowTitle("About");
   d->setText(QString::fromStdString(MenuDialog().GetAbout()));
@@ -99,29 +88,27 @@ void ribi::dws::QtMenuDialog::on_button_about_clicked()
   d->open();
 }
 
-void ribi::dws::QtMenuDialog::OnJoystickCheck()
+void ribi::dws::QtMenuDialog::OnJoystick(const Joystick& joystick)
 {
-  #ifdef USE_SFML_FOR_JOYSTICK_SUPPORT
-  sf::Joystick::update();
-  const int joystick_index{0};
-  if (sf::Joystick::isConnected(joystick_index))
+  //A button that is held counts once, else it would start and quit a game again and again
+  const bool is_pressed{joystick.is_button_pressed && !m_is_button_held};
+  m_is_button_held = joystick.is_button_pressed;
+
+  //During a game, the joystick controls the game
+  if (!isVisible()) return;
+  if (joystick.y > min_joystick_move) focusNextChild();
+  if (joystick.y < -min_joystick_move) focusPreviousChild();
+  if (is_pressed)
   {
-    if (sf::Joystick::hasAxis(joystick_index, sf::Joystick::Axis::Y))
+    for (QPushButton * const button: { ui->button_start, ui->button_about, ui->button_quit })
     {
-      const double dy{sf::Joystick::getAxisPosition(joystick_index, sf::Joystick::Axis::Y)};
-      if (dy > 50.0) {
-        this->focusNextChild();
+      if (button->hasFocus())
+      {
+        button->click();
+        return;
       }
-      if (dy < -50.0) {
-        this->focusPreviousChild();
-      }
-    }
-    if (sf::Joystick::isButtonPressed(joystick_index,0)) {
-      QKeyEvent key(QEvent::KeyPress,Qt::Key_Enter,Qt::NoModifier);
-      keyPressEvent(&key);
     }
   }
-  #endif // USE_SFML_FOR_JOYSTICK_SUPPORT
 }
 
 void ribi::dws::QtMenuDialog::on_button_quit_clicked()

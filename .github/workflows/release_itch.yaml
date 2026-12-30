@@ -1,7 +1,7 @@
 # Upload the version of Das Wahre Schlagerfest that is playable in a web browser
 # to https://richelbilderbeek.itch.io/das-wahre-schlagerfest
 #
-# The web version is built by the 'Create Zensical website' workflow:
+# The web version is built by the 'Build game' workflow:
 # this workflow uploads it after that workflow succeeds on the main branch.
 #
 # Needs the repository secret BUTLER_API_KEY,
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - Create Zensical website
+      - Build game
     branches:
       - main
     types:
@@ -41,7 +41,7 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           if [ -z "$RUN_ID" ]; then
-            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" -w create_zensical_website.yaml -b main -s success -L 1 --json databaseId --jq '.[0].databaseId')
+            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" -w build_game.yaml -b main -s success -L 1 --json databaseId --jq '.[0].databaseId')
           fi
           gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n das_wahre_schlagerfest_wasm -D itch_build
           cp itch_build/das_wahre_schlagerfest.html itch_build/index.html

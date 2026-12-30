@@ -9,19 +9,25 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/das_wahre_schlagerfest.css",
+]
+
 nav = [
   { "Start" = "README.md"},
   "play.md",
-  "about.md",
   "manual.md",
-  "screenshots/README.md",
+  { "Screenshots" = "screenshots.md" },
+  { "Requirements" = "requirements.md" },
+  "about.md",
   { "Devlog" = "devlog.md" },
 ]
 
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "orange"
+palette.primary = "custom"
 
 favicon = "DasWahreSchlagerfestBeer.png"
 logo = "DasWahreSchlagerfestBeer.png"

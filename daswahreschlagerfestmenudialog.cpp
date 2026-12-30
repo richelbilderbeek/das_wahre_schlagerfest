@@ -33,7 +33,7 @@ int ribi::dws::MenuDialog::Execute(const std::vector<std::string>& args) const
     return 1;
   }
   Terminal terminal;
-  terminal.SetAutoPlay(is_demo);
+  if (is_demo) terminal.SetAutoPlay(100);
   Widget w(&terminal);
   terminal.Execute(w);
   return 0;
@@ -42,7 +42,7 @@ int ribi::dws::MenuDialog::Execute(const std::vector<std::string>& args) const
 std::string ribi::dws::MenuDialog::GetAbout() const
 {
   std::stringstream s;
-  s << "Das Wahre Schlagerfest, a truely fun game\n"
+  s << "Das Wahre Schlagerfest, a truly fun game\n"
     << "Version " << GetVersion() << "\n"
     << "Copyright 2003-2026 Richel Bilderbeek\n"
     << "https://richelbilderbeek.github.io/das_wahre_schlagerfest/\n"
@@ -53,7 +53,7 @@ std::string ribi::dws::MenuDialog::GetAbout() const
 std::string ribi::dws::MenuDialog::GetHelp() const
 {
   return
-    "Das Wahre Schlagerfest, a truely fun game\n"
+    "Das Wahre Schlagerfest, a truly fun game\n"
     "\n"
     "Options:\n"
     "  -d, --demo     See a demo\n"
@@ -64,5 +64,5 @@ std::string ribi::dws::MenuDialog::GetHelp() const
 
 std::string ribi::dws::MenuDialog::GetVersion() const
 {
-  return "5.0";
+  return "5.1";
 }

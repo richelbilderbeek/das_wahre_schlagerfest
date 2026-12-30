@@ -1,9 +1,7 @@
 #ifndef DASWAHRESCHLAGERFESTWIDGET_H
 #define DASWAHRESCHLAGERFESTWIDGET_H
 
-#include <iosfwd>
 #include <vector>
-//Cannot use Boost, due to libnds
 
 #include "daswahreschlagerfestkey.h"
 #include "daswahreschlagerfestcursor.h"
@@ -18,7 +16,7 @@ struct Display;
 struct Widget
 {
   Widget(
-    Display * const display = nullptr,
+    Display * const display,
     const int width = 9,
     const int height = 5
   );
@@ -60,11 +58,12 @@ struct Widget
   //Check for three in a rows
   void CheckThree();
 
+  ///Count the tiles of this type, without the cursor
+  int CountTiles(const Tile tile) const;
+
   ///Can a new tile enter the board at this column?
   bool CanPlaceCursor(const int x) const;
 };
-
-std::ostream& operator<<(std::ostream& os,const Widget& w);
 
 } //~namespace dws
 } //~namespace ribi

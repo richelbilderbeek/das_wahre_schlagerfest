@@ -1,3 +1,43 @@
 # Manual
 
-...
+Get three of the same tiles in a row to remove these:
+horizontally, vertically or diagonally.
+
+Key         |What it does
+------------|---------------------------------------------------
+Left, right |Move the tile to the side
+Down        |Move the tile down, until it stays where it is
+Escape      |Go back to the menu
+
+The game waits for you: a tile only moves when you move it.
+So, if you want a beer or bratwurst, you can fetch one
+without fear of losing the game!
+
+The game is over when there is no room for a new tile.
+This hardly ever happens: a computer never lost in 20 million random moves.
+
+## Joystick
+
+The desktop version for Linux can be controlled with a joystick too:
+move it to the left, right or down to move the tile.
+In the menu, move it up or down to select a button and press its first button.
+During a game, its first button goes back to the menu.
+
+## Console version
+
+Das Wahre Schlagerfest can be played in the terminal too.
+To build it, on Debian or Ubuntu:
+
+```bash
+sudo apt install build-essential qt6-base-dev libsfml-dev pkgconf
+qmake6 das_wahre_schlagerfest_console.pro
+make
+```
+
+Then either play it with the keys `a`, `s`, `d` and `q`,
+or see the computer play:
+
+```bash
+./das_wahre_schlagerfest_console --play
+./das_wahre_schlagerfest_console --demo
+```

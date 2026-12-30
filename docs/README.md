@@ -1,34 +1,27 @@
 # Das Wahre Schlagerfest
 
-Das Wahre Schlagerfest is a Truly Fun Game with an Oktoberfest theme,
-programmed in C++ using Qt (see 'About the program' for more details).
+Das Wahre Schlagerfest is a Truly Fun Game
+with an Oktoberfest theme
+and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games).
 
-[Play it in your web browser](play.md)
-or at [itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest)!
+![Das Wahre Schlagerfest, version 5.1](screenshots/DasWahreSchlagerfest_5_1.png)
 
-![Das Wahre Schlagerfest v4.0](screenshots/DasWahreSchlagerfest_4_0.png)
+- [Play it in your browser](play.md)
+  or at [itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest)
+- [Download the Windows version](https://richelbilderbeek.github.io/das_wahre_schlagerfest/das_wahre_schlagerfest_windows.zip): unzip it and run `das_wahre_schlagerfest.exe`
+- [Download the Debian package](https://richelbilderbeek.github.io/das_wahre_schlagerfest/das_wahre_schlagerfest.deb), for Debian 13 and Ubuntu 24.04 or newer:
+  see [how to install it](#install-on-debian-and-ubuntu)
+- [Manual](manual.md)
+- [About](about.md)
 
-## About the program
+## Install on Debian and Ubuntu
 
-Das Wahre Schlagerfest is programmed in C++17 using the STL and [Qt 6](http://www.qt.io) libraries.
+Download and install the package:
 
-To work on the game in Qt Creator, open `das_wahre_schlagerfest.pro`.
+```bash
+wget https://richelbilderbeek.github.io/das_wahre_schlagerfest/das_wahre_schlagerfest.deb
+sudo apt install ./das_wahre_schlagerfest.deb
+```
 
-There is a desktop version and a WebAssembly version,
-see the `Build` workflow in `.github/workflows/build.yaml` for how to build these.
-
-## I want to contribute
-
-Awesome!
-
-You can collaborate by
-
-* email richelbilderbeek (at [Richel Bilderbeek's webpage its 'Contact Me' section](http://www.richelbilderbeek.nl/Contact.htm))
-* add a GitHub issue: this can be a question, suggestion, or whatever
-* fork this repository, make the changes, and submit a pull request.
-
-* [Screenshots](screenshots/README.md)
-
-## External links
-
-* [Richel Bilderbeek's games](https://github.com/richelbilderbeek/Games)
+Then start Das Wahre Schlagerfest from the menu, or run `das_wahre_schlagerfest`.
+To remove it again, run `sudo apt remove das-wahre-schlagerfest`.

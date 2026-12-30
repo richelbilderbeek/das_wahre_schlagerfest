@@ -1,11 +1,48 @@
 # About
 
-Das Wahre Schlagerfest is programmed in C++17 using the STL and [Qt 6](http://www.qt.io) libraries.
+Das Wahre Schlagerfest is programmed in C++17 using the STL
+and [Qt 6](https://www.qt.io).
+
+## Build
+
+On Debian or Ubuntu:
+
+```bash
+sudo apt install build-essential qt6-base-dev libsfml-dev pkgconf
+qmake6 das_wahre_schlagerfest.pro
+make
+./das_wahre_schlagerfest
+```
+
+To build and run the tests:
+
+```bash
+qmake6 das_wahre_schlagerfest_test.pro
+make
+./das_wahre_schlagerfest_test
+```
+
+To build the Debian package:
+
+```bash
+sudo apt install build-essential debhelper qt6-base-dev libsfml-dev pkgconf
+dpkg-buildpackage --build=binary --no-sign
+```
 
 To work on the game in Qt Creator, open `das_wahre_schlagerfest.pro`.
 
-There is a desktop version and a WebAssembly version,
-see the `Build` workflow in `.github/workflows/build.yaml` for how to build these.
+See the workflow `.github/workflows/build_game.yaml`
+for how the browser version is built.
+
+## I want to contribute
+
+Awesome!
+
+You can collaborate by
+
+- adding a [GitHub issue](https://github.com/richelbilderbeek/das_wahre_schlagerfest/issues):
+  this can be a question, suggestion, or whatever
+- forking this repository, making the changes, and submitting a pull request
 
 ## History
 

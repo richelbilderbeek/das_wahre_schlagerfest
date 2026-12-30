@@ -43,3 +43,19 @@ docs/game/
 # The website, built by Zensical
 site/
 itch_build
+/docs/das_wahre_schlagerfest.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/das-wahre-schlagerfest/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+*.gcda
+*.gcno
+qrc_*
+moc_*
+/das_wahre_schlagerfest
+/das_wahre_schlagerfest_console
+/das_wahre_schlagerfest_test
+/docs/das_wahre_schlagerfest_windows.zip

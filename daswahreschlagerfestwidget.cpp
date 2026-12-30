@@ -1,12 +1,8 @@
-
-
-
 #include "daswahreschlagerfestwidget.h"
 
 #include <algorithm>
 #include <cassert>
 #include <cstdlib>
-#include <numeric>
 
 #include "daswahreschlagerfestdisplay.h"
 
@@ -14,12 +10,12 @@
 ribi::dws::Widget::Widget(
   Display * const display,
   const int width, const int height
-)
-  : m_cursor{Cursor(width / 2,0,Tile::beer)},
+) : m_cursor{Cursor(width / 2,0,Tile::beer)},
     m_display(display),
     m_is_game_over{false},
     m_v(height,std::vector<Tile>(width,Tile::empty))
 {
+  assert(m_display);
   assert(height == static_cast<int>(m_v.size()));
   assert(width == static_cast<int>(m_v[0].size()));
 }
@@ -94,19 +90,14 @@ void ribi::dws::Widget::CheckThree()
       }
     }
   }
-  //Check if all tile have fallen down
-  #ifndef NDEBUG
-  {
-    for (int y=0; y!=height-1; ++y)
-    {
-      for (int x=0; x!=width; ++x)
-      {
-        if (m_v[y][x] != Tile::empty) assert(m_v[y+1][x] != Tile::empty && "Assume no empty space beneath tile");
-      }
-    }
-  }
-  #endif
   CheckThree();
+}
+
+int ribi::dws::Widget::CountTiles(const Tile tile) const
+{
+  int n{0};
+  for (const std::vector<Tile>& row: m_v) n += static_cast<int>(std::count(row.begin(), row.end(), tile));
+  return n;
 }
 
 void ribi::dws::Widget::DoDisplay() const
@@ -143,7 +134,7 @@ void ribi::dws::Widget::PressKey(const ribi::dws::Key key)
           return;
         }
       }
-      if (m_cursor.y + 1 == static_cast<int>(m_v.size()) || m_v[m_cursor.y+1][m_cursor.x] != Tile::empty)
+      //The tile has landed
       {
         m_v[m_cursor.y][m_cursor.x] = m_cursor.tile;
         //Check for three in a row
@@ -168,14 +159,8 @@ void ribi::dws::Widget::PressKey(const ribi::dws::Key key)
           m_cursor.x = std::rand() % static_cast<int>(m_v[0].size());
         }
 
-        if (std::accumulate(m_v.begin(),m_v.end(),0,
-            [](int& sum, const std::vector<Tile>& w)
-            { return sum + std::count(w.begin(),w.end(),Tile::beer); }
-          ) > 5) { m_cursor.tile = Tile::beer; }
-        else if (std::accumulate(m_v.begin(),m_v.end(),0,
-            [](int& sum, const std::vector<Tile>& w)
-            { return sum + std::count(w.begin(),w.end(),Tile::bratwurst); }
-          ) > 5) { m_cursor.tile = Tile::bratwurst; }
+        if (CountTiles(Tile::beer) > 5) m_cursor.tile = Tile::beer;
+        else if (CountTiles(Tile::bratwurst) > 5) m_cursor.tile = Tile::bratwurst;
         else m_cursor.tile = (std::rand() >> 4) % 2 ? Tile::beer : Tile::bratwurst;
         m_display->OnChanged(*this);
       }
@@ -192,7 +177,7 @@ void ribi::dws::Widget::PressKey(const ribi::dws::Key key)
       }
     }
     break;
-    case Key::quit: break; //Cannot handle that here
+    default: break; //Key::quit is handled by the caller
 
   }
 }
