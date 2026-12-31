@@ -934,6 +934,19 @@ private slots:
     QVERIFY(read(".github/workflows/create_zensical_website.yaml").contains("name: das_wahre_schlagerfest_debian"));
   }
 
+  /// Tests R6.7: A new GitHub release is created upon each release, with the Windows version and the Debian package
+  void each_release_is_a_github_release()
+  {
+    const QString workflow{read(".github/workflows/release_github.yaml")};
+    QVERIFY(workflow.contains("workflow_run:"));
+    // The version of a release is the version of the game
+    QVERIFY(workflow.contains("daswahreschlagerfestmenudialog.cpp"));
+    QVERIFY(read("daswahreschlagerfestmenudialog.cpp").contains("return \"" + QString::fromStdString(MenuDialog().GetVersion()) + "\";"));
+    QVERIFY(workflow.contains("gh release create \"v$VERSION\""));
+    QVERIFY(workflow.contains("das_wahre_schlagerfest_windows.zip"));
+    QVERIFY(workflow.contains("das_wahre_schlagerfest.deb"));
+  }
+
   /// Tests R7.1: A CI script checks that the game builds and that its tests pass
   void ci_builds_and_tests()
   {

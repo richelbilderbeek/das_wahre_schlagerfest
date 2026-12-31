@@ -1,0 +1,85 @@
+# Create a GitHub release for each new version of Das Wahre Schlagerfest,
+# with the Windows version and the Debian package attached.
+#
+# The version is the one returned by MenuDialog::GetVersion,
+# in daswahreschlagerfestmenudialog.cpp.
+# The release notes are the newest entry of debian/changelog.
+#
+# Both versions are built by the 'Build game' workflow:
+# this workflow runs after that workflow succeeds on the main branch,
+# and creates a release only if there is none yet for this version.
+name: Release to GitHub
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Build game
+    branches:
+      - main
+    types:
+      - completed
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release_github:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Get the version of the game
+        run: |
+          VERSION=$(grep -o 'return "[0-9][0-9.]*"' daswahreschlagerfestmenudialog.cpp | grep -o '[0-9][0-9.]*')
+          echo "Version: $VERSION"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Check if there is a GitHub release for this version already
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "There is a GitHub release for version $VERSION already"
+            echo "IS_NEW=false" >> "$GITHUB_ENV"
+          else
+            echo "IS_NEW=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download the Windows version and the Debian package
+        if: env.IS_NEW == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" -w build_game.yaml -b main -s success -L 1 --json databaseId --jq '.[0].databaseId')
+          fi
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n das_wahre_schlagerfest_windows -D das_wahre_schlagerfest_windows
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n das_wahre_schlagerfest_debian -D .
+          zip -q -r das_wahre_schlagerfest_windows.zip das_wahre_schlagerfest_windows
+          ls -l das_wahre_schlagerfest_windows.zip das_wahre_schlagerfest.deb
+
+      - name: Get the release notes from debian/changelog
+        if: env.IS_NEW == 'true'
+        run: |
+          # The lines that start with '  * ' or '    ' of the newest entry
+          awk 'NR > 1 && /^ -- / { exit } NR > 1 && /^  / { sub(/^  /, ""); print }' debian/changelog > release_notes.md
+          cat release_notes.md
+
+      - name: Create the GitHub release
+        if: env.IS_NEW == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" \
+            -R "$GITHUB_REPOSITORY" \
+            --target "${{ github.event.workflow_run.head_sha || github.sha }}" \
+            --title "Das Wahre Schlagerfest $VERSION" \
+            --notes-file release_notes.md \
+            das_wahre_schlagerfest_windows.zip \
+            das_wahre_schlagerfest.deb
