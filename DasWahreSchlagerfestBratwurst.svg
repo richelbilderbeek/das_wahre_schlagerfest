@@ -1,25 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="102" height="102" viewBox="0 0 102 102">
-<!-- An original bratwurst in a bun, with mustard, drawn by the AI Claude for Das Wahre Schlagerfest,
+<!-- An original grilled bratwurst, on its own, drawn by the AI Claude for Das Wahre Schlagerfest,
      in the same style as the beer.
      DasWahreSchlagerfestBratwurst.png is made from this file:
      rsvg-convert DasWahreSchlagerfestBratwurst.svg -o DasWahreSchlagerfestBratwurst.png -->
 <rect width="102" height="102" fill="#fff"/>
 <defs>
-<linearGradient id="bun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c27a"/><stop offset=".45" stop-color="#e09a45"/><stop offset="1" stop-color="#a8641f"/></linearGradient>
-<linearGradient id="wurst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8693a"/><stop offset=".35" stop-color="#9c4320"/><stop offset="1" stop-color="#5e2410"/></linearGradient>
+<linearGradient id="wurst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a52"/><stop offset=".35" stop-color="#a84f24"/><stop offset="1" stop-color="#5e2410"/></linearGradient>
 </defs>
-<g transform="translate(51 51) scale(1.12) rotate(-20) translate(-51 -51)">
-<!-- The back half of the bun -->
-<path d="M14 50Q14 38 26 38H76Q88 38 88 50Z" fill="url(#bun)" stroke="#7a4a08" stroke-width="1.6" stroke-linejoin="round"/>
-<!-- The bratwurst -->
-<rect x="4" y="43" width="94" height="16" rx="8" fill="url(#wurst)" stroke="#222" stroke-width="1.5"/>
-<path d="M12 47H88" stroke="#e0905e" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<g transform="translate(51 51) rotate(-30) translate(-51 -51)">
+<!-- The bratwurst, slightly curved -->
+<path d="M8 51Q8 40 20 40Q51 34 82 40Q94 40 94 51Q94 62 82 62Q51 58 20 62Q8 62 8 51Z" fill="url(#wurst)" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<!-- The twisted ends -->
+<path d="M8 51H3M94 51H99" stroke="#5e2410" stroke-width="3" stroke-linecap="round"/>
+<!-- Shine -->
+<path d="M20 45Q51 40 82 45" fill="none" stroke="#f0b98a" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
 <!-- Grill marks -->
-<path d="M24 44L20 58M38 44L34 58M52 44L48 58M66 44L62 58M80 44L76 58" stroke="#3a160a" stroke-width="2.2" stroke-linecap="round"/>
-<!-- Mustard -->
-<path d="M16 50L22 46L28 52L34 46L40 52L46 46L52 52L58 46L64 52L70 46L76 52L82 47" fill="none" stroke="#ffc500" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<!-- The front half of the bun -->
-<path d="M12 55H90Q90 70 76 70H26Q12 70 12 55Z" fill="url(#bun)" stroke="#7a4a08" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M22 60Q51 66 80 60" fill="none" stroke="#f6c27a" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M28 41L23 60M42 39L37 59M56 39L51 59M70 40L65 60" stroke="#3a160a" stroke-width="2.6" stroke-linecap="round"/>
 </g>
 </svg>

@@ -793,13 +793,18 @@ private slots:
     }
   }
 
-  /// Tests R4.10: The bratwurst is an AI generated image, in the same style as the beer
+  /// Tests R4.10: The bratwurst is an AI generated image, in the same style as the beer. It is only a bratwurst and does not contain a bread bun, nor sauce
   void bratwurst_is_ai_generated_in_the_style_of_the_beer()
   {
     // 'DasWahreSchlagerfestBratwurst.png' is made from this file
     const QString bratwurst{read("DasWahreSchlagerfestBratwurst.svg")};
     QVERIFY(bratwurst.contains("drawn by the AI Claude for Das Wahre Schlagerfest"));
     QVERIFY(bratwurst.contains("in the same style as the beer"));
+    QVERIFY(bratwurst.contains("bratwurst, on its own"));
+    QVERIFY(!bratwurst.contains("bun"));
+    QVERIFY(!bratwurst.contains("mustard"));
+    QVERIFY(!bratwurst.contains("ketchup"));
+    QVERIFY(!bratwurst.contains("sauce"));
     QCOMPARE(get_sprite("Bratwurst").size(), get_sprite("Beer").size());
   }
 
