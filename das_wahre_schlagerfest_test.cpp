@@ -1074,6 +1074,19 @@ private slots:
       QVERIFY2(read_bytes("docs/" + sprite) == read_bytes(sprite), qPrintable(sprite));
     }
   }
+
+  /// Tests R8.7: Upon each release, a devlog post is published on itch.io and shown on the 'Devlog' page
+  void each_release_has_a_devlog_post()
+  {
+    // The newest post is about the current version, and links to that post on itch.io
+    const QString devlog{read("docs/devlog.md")};
+    const QString version{QString::fromStdString(MenuDialog().GetVersion())};
+    const QString heading{"## Version " + version + ":"};
+    QVERIFY2(devlog.contains(heading), qPrintable(heading));
+    QCOMPARE(devlog.indexOf("## "), devlog.indexOf(heading));
+    const QString after{devlog.mid(devlog.indexOf(heading))};
+    QVERIFY(after.contains("[This post on itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest/devlog/"));
+  }
 };
 
 QTEST_MAIN(das_wahre_schlagerfest_test)
