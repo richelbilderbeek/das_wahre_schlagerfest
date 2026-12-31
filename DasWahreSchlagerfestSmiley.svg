@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="102" viewBox="0 0 102 102">
+<!-- The background image of an empty square: an original, stereotypical beautiful young adult woman, smiling,
+     drawn by the AI Claude for Das Wahre Schlagerfest, in the same style as the beer and bratwurst,
+     in subtle greytones only.
+     DasWahreSchlagerfestSmiley.png is made from this file:
+     rsvg-convert DasWahreSchlagerfestSmiley.svg -o DasWahreSchlagerfestSmiley.png -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2d2d2"/><stop offset="1" stop-color="#bebebe"/></linearGradient>
+<linearGradient id="hair" x1="0" x2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".5" stop-color="#b0b0b0"/><stop offset="1" stop-color="#959595"/></linearGradient>
+<linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#d6d6d6"/><stop offset=".45" stop-color="#e4e4e4"/><stop offset="1" stop-color="#d0d0d0"/></linearGradient>
+</defs>
+<rect width="102" height="102" fill="url(#bg)"/>
+<!-- Long hair, behind the head -->
+<path d="M22 96Q16 60 24 36Q32 12 51 12Q70 12 78 36Q86 60 80 96Z" fill="url(#hair)" stroke="#8a8a8a" stroke-width="1.4" stroke-linejoin="round"/>
+<!-- Neck and shoulders -->
+<path d="M44 74V84Q30 86 24 102H78Q72 86 58 84V74Z" fill="url(#skin)" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M30 102Q40 92 51 94Q62 92 72 102Z" fill="#c6c6c6" stroke="#9a9a9a" stroke-width="1.2"/>
+<!-- Face -->
+<path d="M33 46Q33 24 51 24Q69 24 69 46Q69 66 51 76Q33 66 33 46Z" fill="url(#skin)" stroke="#9a9a9a" stroke-width="1.4" stroke-linejoin="round"/>
+<!-- Fringe -->
+<path d="M33 44Q34 24 51 22Q66 22 70 40Q60 30 48 31Q40 33 33 44Z" fill="url(#hair)" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<!-- Eyebrows -->
+<path d="M38.5 40Q42 38 45.5 39.5M56.5 39.5Q60 38 63.5 40" fill="none" stroke="#8e8e8e" stroke-width="1.4" stroke-linecap="round"/>
+<!-- Eyes, with lashes -->
+<path d="M39 46Q42 43.5 45 46Q42 47.6 39 46Z" fill="#a4a4a4" stroke="#8a8a8a" stroke-width=".9"/>
+<path d="M57 46Q60 43.5 63 46Q60 47.6 57 46Z" fill="#a4a4a4" stroke="#8a8a8a" stroke-width=".9"/>
+<path d="M38.4 45.4L37.4 44.4M63.6 45.4L64.6 44.4" stroke="#8a8a8a" stroke-width=".9" stroke-linecap="round"/>
+<!-- Nose -->
+<path d="M51 49Q50 55 48.6 57Q50.5 58 52.4 57.4" fill="none" stroke="#aaaaaa" stroke-width="1.1" stroke-linecap="round"/>
+<!-- Cheeks -->
+<circle cx="40.5" cy="56" r="3.6" fill="#d0d0d0"/><circle cx="61.5" cy="56" r="3.6" fill="#d0d0d0"/>
+<!-- A smile -->
+<path d="M43.5 62Q51 69.5 58.5 62Q51 64.6 43.5 62Z" fill="#b4b4b4" stroke="#909090" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M45.5 62.8Q51 64.8 56.5 62.8" fill="none" stroke="#ececec" stroke-width="1.1"/>
+</svg>

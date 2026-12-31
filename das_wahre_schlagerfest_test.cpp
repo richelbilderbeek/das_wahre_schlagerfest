@@ -628,7 +628,7 @@ private slots:
     QVERIFY(!menu.isVisible());
   }
 
-  /// Tests R4.2: The squares show a beer, a bratwurst or a grey smiley. The latter is an empty square
+  /// Tests R4.2: The squares show a beer, a bratwurst or the background image. The latter is an empty square
   void squares_show_tiles()
   {
     std::srand(42);
@@ -806,6 +806,31 @@ private slots:
     QVERIFY(!bratwurst.contains("ketchup"));
     QVERIFY(!bratwurst.contains("sauce"));
     QCOMPARE(get_sprite("Bratwurst").size(), get_sprite("Beer").size());
+  }
+
+  /// Tests R4.11: The background image is an AI generated image, in the same style as the beer and bratwurst. In subtle greytones only, it shows a stereotypical beautiful, young adult woman smiling
+  void background_image_is_ai_generated_in_greytones()
+  {
+    // 'DasWahreSchlagerfestSmiley.png' is made from this file
+    const QString background{read("DasWahreSchlagerfestSmiley.svg")};
+    QVERIFY(background.contains("drawn by the AI Claude for Das Wahre Schlagerfest"));
+    QVERIFY(background.contains("in the same style as the beer and bratwurst"));
+    QVERIFY(background.contains("young adult woman, smiling"));
+    const QImage image{get_sprite("Smiley")};
+    QCOMPARE(image.size(), get_sprite("Beer").size());
+    for (int y = 0; y != image.height(); ++y)
+    {
+      for (int x = 0; x != image.width(); ++x)
+      {
+        const QColor c{image.pixelColor(x, y)};
+        // Greytones only
+        QCOMPARE(c.red(), c.green());
+        QCOMPARE(c.green(), c.blue());
+        // Subtle: neither near black, nor near white
+        QVERIFY(c.red() >= 0x80);
+        QVERIFY(c.red() <= 0xF0);
+      }
+    }
   }
 
   /// Tests R5.1: The code is at <https://github.com/richelbilderbeek/das_wahre_schlagerfest>
