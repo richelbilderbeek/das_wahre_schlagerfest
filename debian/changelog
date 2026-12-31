@@ -1,3 +1,10 @@
+das-wahre-schlagerfest (5.2) unstable; urgency=medium
+
+  * New AI generated images of the bratwurst and of the background:
+    a bratwurst without a bun or sauce, and a smiling woman in subtle greytones.
+
+ -- Richèl Bilderbeek <richel@richelbilderbeek.nl>  Thu, 31 Dec 2026 15:00:00 +0100
+
 das-wahre-schlagerfest (5.1) unstable; urgency=medium
 
   * First Debian package of Das Wahre Schlagerfest.

@@ -2,6 +2,13 @@
 
 Screenshots of the new features of each version, newest first.
 
+## Version 5.2
+
+New: AI generated images of the bratwurst and of the background,
+in the same style as the beer.
+
+![Das Wahre Schlagerfest, version 5.2](screenshots/DasWahreSchlagerfest_5_2.png)
+
 ## Version 5.1
 
 New: an AI generated image of the beer, a downloadable Windows version,

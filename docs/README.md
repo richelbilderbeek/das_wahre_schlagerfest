@@ -4,7 +4,7 @@ Das Wahre Schlagerfest is a Truly Fun Game
 with an Oktoberfest theme
 and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games).
 
-![Das Wahre Schlagerfest, version 5.1](screenshots/DasWahreSchlagerfest_5_1.png)
+![Das Wahre Schlagerfest, version 5.2](screenshots/DasWahreSchlagerfest_5_2.png)
 
 - [Play it in your browser](play.md)
   or at [itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest)

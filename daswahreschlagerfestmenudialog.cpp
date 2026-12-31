@@ -64,5 +64,5 @@ std::string ribi::dws::MenuDialog::GetHelp() const
 
 std::string ribi::dws::MenuDialog::GetVersion() const
 {
-  return "5.1";
+  return "5.2";
 }

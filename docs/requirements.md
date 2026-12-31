@@ -30,7 +30,7 @@ The requirements of these requirements.
 | R2.1 | Das Wahre Schlagerfest is a Truly Fun Game with an Oktoberfest theme | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L423) |
 | R2.2 | The goal is to get three of the same tiles in a row, horizontally, vertically or diagonally, to remove these | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L429) |
 | R2.3 | The game is played with the arrow keys | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L462) |
-| R2.4 | The goal of the game is to be simple and fun and not too serious | Done | [1](screenshots/DasWahreSchlagerfest_5_1.png) |
+| R2.4 | The goal of the game is to be simple and fun and not too serious | Done | [1](screenshots/DasWahreSchlagerfest_5_2.png) |
 | R2.5 | The game can be played at a theme party with theme 'Germany': a player can fetch a beer or bratwurst without fear of losing the game, as a tile only moves when the player moves it | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L475) |
 
 ## 3. Rules
@@ -50,16 +50,16 @@ The requirements of these requirements.
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
 | R4.1 | The game starts with a menu with the buttons 'Start', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L618), [2](screenshots/DasWahreSchlagerfest_5_1_menu.png) |
-| R4.2 | The squares show a beer, a bratwurst or the background image. The latter is an empty square | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L631), [2](screenshots/DasWahreSchlagerfest_5_1.png) |
+| R4.2 | The squares show a beer, a bratwurst or the background image. The latter is an empty square | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L631), [2](screenshots/DasWahreSchlagerfest_5_2.png) |
 | R4.3 | The board scales to the size of the window | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L652) |
 | R4.4 | The Escape key goes back to the menu | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L669) |
 | R4.5 | At the end, the game shows 'Game over'. After that, any key except the arrow keys goes back to the menu | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L682), [2](screenshots/DasWahreSchlagerfest_5_1_game_over.png) |
 | R4.6 | 'About' shows the version of the game and its license | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L705) |
-| R4.7 | The image of the beer is AI generated, to prevent copyright issues | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L716), [2](screenshots/DasWahreSchlagerfest_5_1.png) |
+| R4.7 | The image of the beer is AI generated, to prevent copyright issues | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L716), [2](screenshots/DasWahreSchlagerfest_5_2.png) |
 | R4.8 | The game can be controlled with a joystick too, when [built on Linux with SFML](about.md#build) | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L724) |
 | R4.9 | The console version shows the game in the terminal, in which a human or the computer can play | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L774) |
-| R4.10 | The bratwurst is an AI generated image, in the same style as the beer. It is only a bratwurst and does not contain a bread bun, nor sauce | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L796) |
-| R4.11 | The background image is an AI generated image, in the same style as the beer and bratwurst. In subtle greytones only, it shows a stereotypical beautiful, young adult woman smiling | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L811) |
+| R4.10 | The bratwurst is an AI generated image, in the same style as the beer. It is only a bratwurst and does not contain a bread bun, nor sauce | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L796), [2](screenshots/DasWahreSchlagerfest_5_2.png) |
+| R4.11 | The background image is an AI generated image, in the same style as the beer and bratwurst. In subtle greytones only, it shows a stereotypical beautiful, young adult woman smiling | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L811), [2](screenshots/DasWahreSchlagerfest_5_2.png) |
 
 ## 5. Technical
 
