@@ -58,52 +58,53 @@ The requirements of these requirements.
 | R4.7 | The image of the beer is AI generated, to prevent copyright issues | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L716), [2](screenshots/DasWahreSchlagerfest_5_1.png) |
 | R4.8 | The game can be controlled with a joystick too, when [built on Linux with SFML](about.md#build) | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L724) |
 | R4.9 | The console version shows the game in the terminal, in which a human or the computer can play | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L774) |
+| R4.10 | The bratwurst is an AI generated image, in the same style as the beer | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L796) |
 
 ## 5. Technical
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R5.1 | The code is at <https://github.com/richelbilderbeek/das_wahre_schlagerfest> | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L796) |
-| R5.2 | Written in C++17 | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L802) |
-| R5.3 | The game uses Qt 6 | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L808) |
-| R5.4 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L815) |
-| R5.5 | Das Wahre Schlagerfest has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L822) |
-| R5.6 | Each requirement that can be tested by code, must be tested by code. Such requirements provide proof by a direct link to the test with which the requirement is tested | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L841) |
+| R5.1 | The code is at <https://github.com/richelbilderbeek/das_wahre_schlagerfest> | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L806) |
+| R5.2 | Written in C++17 | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L812) |
+| R5.3 | The game uses Qt 6 | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L818) |
+| R5.4 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L825) |
+| R5.5 | Das Wahre Schlagerfest has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L832) |
+| R5.6 | Each requirement that can be tested by code, must be tested by code. Such requirements provide proof by a direct link to the test with which the requirement is tested | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L851) |
 
 ## 6. Platforms and release
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R6.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L855) |
-| R6.2 | The Windows version can be downloaded and runs without installing Qt | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L862) |
-| R6.3 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L869) |
-| R6.4 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest) | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L876) |
-| R6.5 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L882) |
-| R6.6 | The game can be downloaded as a Debian package, for Debian 13 and Ubuntu 24.04 or newer | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L889) |
+| R6.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L865) |
+| R6.2 | The Windows version can be downloaded and runs without installing Qt | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L872) |
+| R6.3 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L879) |
+| R6.4 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest) | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L886) |
+| R6.5 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L892) |
+| R6.6 | The game can be downloaded as a Debian package, for Debian 13 and Ubuntu 24.04 or newer | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L899) |
 
 ## 7. Continuous integration
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L897) |
-| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L904) |
-| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L910) |
-| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L916) |
-| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L922) |
-| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L928) |
-| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L934) |
-| R7.8 | A CI script checks that the Debian package installs, runs and uninstalls on clean Debian and Ubuntu systems | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L940) |
-| R7.9 | The game's code coverage is displayed as a badge in the root `README.md` file | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L951) |
+| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L907) |
+| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L914) |
+| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L920) |
+| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L926) |
+| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L932) |
+| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L938) |
+| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L944) |
+| R7.8 | A CI script checks that the Debian package installs, runs and uninstalls on clean Debian and Ubuntu systems | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L950) |
+| R7.9 | The game's code coverage is displayed as a badge in the root `README.md` file | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L961) |
 
 ## 8. Website
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L959) |
-| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L966) |
-| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L973) |
-| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L981) |
-| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L988), [2](screenshots/DasWahreSchlagerfest_5_1.png) |
-| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L1005), [2](screenshots/website.png) |
+| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L969) |
+| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L976) |
+| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L983) |
+| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L991) |
+| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L998), [2](screenshots/DasWahreSchlagerfest_5_1.png) |
+| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/das_wahre_schlagerfest/blob/main/das_wahre_schlagerfest_test.cpp#L1015), [2](screenshots/website.png) |
 
 <!-- markdownlint-enable MD013 -->
