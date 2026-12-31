@@ -2,6 +2,19 @@
 
 The posts of [the devlog on itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest/devlog), newest first.
 
+## Version 5.2: a new bratwurst and background
+
+2026-12-31. [This post on itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest/devlog/1944961/version-52-a-new-bratwurst-and-background)
+
+Version 5.2 of Das Wahre Schlagerfest is out, with new graphics!
+
+- The bratwurst is a new AI generated image, in the same style as the beer:
+  a grilled bratwurst, on its own
+- The empty squares show a new AI generated background image:
+  a smiling woman, in subtle greytones
+
+![Das Wahre Schlagerfest, version 5.2](screenshots/DasWahreSchlagerfest_5_2.png)
+
 ## Das Wahre Schlagerfest is now on itch.io
 
 2026-12-28. [This post on itch.io](https://richelbilderbeek.itch.io/das-wahre-schlagerfest/devlog/1928562/das-wahre-schlagerfest-is-now-on-itchio)
