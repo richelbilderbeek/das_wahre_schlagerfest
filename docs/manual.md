@@ -16,6 +16,8 @@ without fear of losing the game!
 The game is over when there is no room for a new tile.
 This hardly ever happens: a computer never lost in 20 million random moves.
 
+The game can never be won. This is part of the joke.
+
 ## Joystick
 
 The game can be controlled with a joystick too,

@@ -2,6 +2,13 @@
 
 Screenshots of the new features of each version, newest first.
 
+## Next version
+
+New: the beer and the bratwurst have a black border,
+to show that these are blocks in a block game.
+
+![Das Wahre Schlagerfest, next version](screenshots/DasWahreSchlagerfest_next_version.png)
+
 ## Version 5.2
 
 New: AI generated images of the bratwurst and of the background,

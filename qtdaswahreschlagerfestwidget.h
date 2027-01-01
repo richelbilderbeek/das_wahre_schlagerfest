@@ -56,6 +56,10 @@ private:
   ///Was the button of the joystick pressed at the previous check?
   bool m_is_button_held;
 
+  ///Draw a tile at a square of the board.
+  ///A beer and a bratwurst have a black border, an empty square has none
+  void DrawTile(QPainter& painter, const int x, const int y, const Tile& tile) const;
+
   ///Obtain the pixmap for this tile
   const QPixmap& GetPixmap(const Tile& tile) const noexcept;
 

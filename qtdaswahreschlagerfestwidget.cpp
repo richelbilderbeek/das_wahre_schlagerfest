@@ -41,6 +41,22 @@ void ribi::dws::QtDwsWidget::DoDisplay(const Widget& /* widget */)
   update();
 }
 
+void ribi::dws::QtDwsWidget::DrawTile(QPainter& painter, const int x, const int y, const Tile& tile) const
+{
+  const int tile_size = m_beer.width();
+  const QRect square(x * tile_size, y * tile_size, tile_size, tile_size);
+  if (tile == Tile::empty)
+  {
+    painter.drawPixmap(square.topLeft(), GetPixmap(tile));
+    return;
+  }
+  //A black border shows that this is a block
+  const int border_width = 4;
+  const QRect inside = square.adjusted(border_width, border_width, -border_width, -border_width);
+  painter.fillRect(square, Qt::black);
+  painter.drawPixmap(inside, GetPixmap(tile), inside.translated(-square.topLeft()));
+}
+
 const QPixmap& ribi::dws::QtDwsWidget::GetPixmap(const Tile& tile) const noexcept
 {
   if (tile == Tile::beer) return m_beer;
@@ -104,7 +120,7 @@ void ribi::dws::QtDwsWidget::paintEvent(QPaintEvent *)
   {
     for (int x=0; x!=cols; ++x)
     {
-      painter.drawPixmap(x * tile_size, y * tile_size, GetPixmap(v[y][x]));
+      DrawTile(painter, x, y, v[y][x]);
     }
   }
 
@@ -121,7 +137,7 @@ void ribi::dws::QtDwsWidget::paintEvent(QPaintEvent *)
     return;
   }
   const Cursor& cursor = m_game.GetCursor();
-  painter.drawPixmap(cursor.x * tile_size, cursor.y * tile_size, GetPixmap(cursor.tile));
+  DrawTile(painter, cursor.x, cursor.y, cursor.tile);
 }
 
 void ribi::dws::QtDwsWidget::Press(const Key key)

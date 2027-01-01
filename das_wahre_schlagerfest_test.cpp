@@ -185,6 +185,15 @@ QImage get_square(QtDwsWidget& game, const int x, const int y)
   return game.grab(QRect(x * 102, y * 102, 102, 102)).toImage().convertToFormat(QImage::Format_RGB32);
 }
 
+/// The width of the border of a beer and a bratwurst, in pixels, at the original size
+const int border_width{4};
+
+/// The part of a square that is within the border of a beer and a bratwurst
+QImage get_inside(const QImage& square)
+{
+  return square.copy(square.rect().adjusted(border_width, border_width, -border_width, -border_width));
+}
+
 } // namespace
 
 class das_wahre_schlagerfest_test : public QObject
@@ -483,6 +492,22 @@ private slots:
     QCOMPARE(game.GetGame().GetCursor().y, 1);
   }
 
+  /// Tests R2.6: The game can never be won. This is part of the joke
+  void game_cannot_be_won()
+  {
+    // Removing all tiles does not end the game: there is just another tile
+    TestDisplay display;
+    Widget game(&display, 5, 2);
+    game.SetTiles({ {e, e, e, e, e}, {b, b, e, e, e} });
+    press(game, Key::down, 2);
+    QVERIFY(game.GetTiles() == Tiles(2, std::vector<Tile>(5, e)));
+    QVERIFY(!game.IsGameOver());
+    QCOMPARE(game.GetCursor().y, 0);
+    QVERIFY(game.GetCursor().tile != e);
+    press(game, Key::down);
+    QCOMPARE(game.GetCursor().y, 1);
+  }
+
   /// Tests R3.1: The game starts with an empty board of 9 x 5 squares and a beer at the top
   void game_starts_with_an_empty_board()
   {
@@ -549,7 +574,7 @@ private slots:
     QVERIFY(again.GetTiles() == expected_again);
   }
 
-  /// Tests R3.5: A new tile is a beer if there are more than five beers, else a bratwurst if there are more than five bratwursts, else random
+  /// Tests R3.5: To prevent the game being won, a new tile is a beer if there are more than five beers, else a bratwurst if there are more than five bratwursts, else random
   void new_tile_depends_on_the_board()
   {
     const auto get_new_tile = [](const Tiles& tiles)
@@ -633,7 +658,7 @@ private slots:
   {
     std::srand(42);
     QtDwsWidget game;
-    QCOMPARE(get_square(game, 4, 0), get_sprite("Beer"));
+    QCOMPARE(get_inside(get_square(game, 4, 0)), get_inside(get_sprite("Beer")));
     std::set<Tile> shown;
     while (shown.size() != 3)
     {
@@ -644,7 +669,8 @@ private slots:
         if (y == game.GetGame().GetCursor().y) continue;
         const Tile tile{game.GetGame().GetTiles()[y][4]};
         shown.insert(tile);
-        QCOMPARE(get_square(game, 4, y), get_sprite(tile == b ? "Beer" : (tile == w ? "Bratwurst" : "Smiley")));
+        const QImage sprite{get_sprite(tile == b ? "Beer" : (tile == w ? "Bratwurst" : "Smiley"))};
+        QCOMPARE(get_inside(get_square(game, 4, y)), get_inside(sprite));
       }
     }
   }
@@ -829,6 +855,43 @@ private slots:
         // Subtle: neither near black, nor near white
         QVERIFY(c.red() >= 0x80);
         QVERIFY(c.red() <= 0xF0);
+      }
+    }
+  }
+
+  /// Tests R4.12: The beer and the bratwurst have a black, rectangular border, to indicate that these are blocks in a block game
+  void blocks_have_a_black_border()
+  {
+    std::srand(42);
+    QtDwsWidget game;
+    // Count the black pixels in the border of a square
+    const auto count_black = [&game](const int y)
+    {
+      const QImage square{get_square(game, 4, y)};
+      const QRect inside{square.rect().adjusted(border_width, border_width, -border_width, -border_width)};
+      int n_black{0};
+      for (int i = 0; i != square.width() * square.height(); ++i)
+      {
+        const QPoint pixel(i % square.width(), i / square.width());
+        n_black += !inside.contains(pixel) && square.pixelColor(pixel) == QColor(Qt::black);
+      }
+      return n_black;
+    };
+    const int n_border{(102 * 102) - ((102 - (2 * border_width)) * (102 - (2 * border_width)))};
+    // The tile that the player moves
+    QCOMPARE(count_black(0), n_border);
+    // The tiles on the board. An empty square is not a block, hence has no border
+    std::set<Tile> shown;
+    while (shown.size() != 3)
+    {
+      QTest::keyClick(&game, Qt::Key_Down);
+      QVERIFY(!game.GetGame().IsGameOver());
+      for (int y = 1; y != 5; ++y)
+      {
+        if (y == game.GetGame().GetCursor().y) continue;
+        const Tile tile{game.GetGame().GetTiles()[y][4]};
+        shown.insert(tile);
+        QCOMPARE(count_black(y), tile == e ? 0 : n_border);
       }
     }
   }
