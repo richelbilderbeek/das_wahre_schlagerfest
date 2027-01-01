@@ -1,6 +1,7 @@
 #ifndef DASWAHRESCHLAGERFESTWIDGET_H
 #define DASWAHRESCHLAGERFESTWIDGET_H
 
+#include <string>
 #include <vector>
 
 #include "daswahreschlagerfestkey.h"
@@ -27,6 +28,9 @@ struct Widget
 
   ///Obtain the cursor
   const Cursor& GetCursor() const { return m_cursor; }
+
+  ///What to tell a player that has filled the board, which should be impossible
+  static std::string GetInvitation();
 
   ///Obtain the Y-X ordered tiles, without the cursor
   const std::vector<std::vector<Tile> >& GetTiles() const { return m_v; }

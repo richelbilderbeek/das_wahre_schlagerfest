@@ -248,7 +248,8 @@ private slots:
       }
     }
     QVERIFY(n_game_over > 0);
-    QVERIFY(console.GetOutput().contains("Game over"));
+    QVERIFY(console.GetOutput().contains("Game Won"));
+    QVERIFY(console.GetOutput().contains(QString::fromStdString(Widget::GetInvitation())));
   }
 
   void display_can_be_changed()
@@ -508,6 +509,23 @@ private slots:
     QCOMPARE(game.GetCursor().y, 1);
   }
 
+  /// Tests R2.7: The game describes itself as 'Truly Fun', in title case, which is defined
+  void game_is_truly_fun()
+  {
+    for (const QString filename: { "docs/README.md", "docs/about.md", "docs/manual.md", "docs/devlog.md",
+      "daswahreschlagerfestmenudialog.cpp", "debian/control", "debian/das_wahre_schlagerfest.6",
+      "debian/das-wahre-schlagerfest.desktop" })
+    {
+      const QString text{read(filename)};
+      QVERIFY2(text.count("truly fun", Qt::CaseInsensitive) == text.count("Truly Fun"), qPrintable(filename));
+    }
+    QVERIFY(QString::fromStdString(MenuDialog().GetAbout()).contains("a Truly Fun game"));
+    QVERIFY(QString::fromStdString(MenuDialog().GetHelp()).contains("a Truly Fun game"));
+    QVERIFY(read("docs/about.md").contains(
+      "There is nothing that introduces stress/urgency\n> and whatever you do, you cannot die"
+    ));
+  }
+
   /// Tests R3.1: The game starts with an empty board of 9 x 5 squares and a beer at the top
   void game_starts_with_an_empty_board()
   {
@@ -601,7 +619,7 @@ private slots:
     QCOMPARE(few.size(), std::size_t(2));
   }
 
-  /// Tests R3.6: The game is over when there is no room for a new tile to move down
+  /// Tests R3.6: The game is lost when the whole arena is filled with blocks, so that no new blocks can be added
   void game_ends_when_there_is_no_room()
   {
     TestDisplay display;
@@ -705,8 +723,8 @@ private slots:
     QVERIFY(!find_game());
   }
 
-  /// Tests R4.5: At the end, the game shows 'Game over'. After that, any key except the arrow keys goes back to the menu
-  void game_shows_game_over()
+  /// Tests R4.5: When the arena is filled, a 'Game Won' screen invites the player to contact the author. After that, any key except the arrow keys goes back to the menu
+  void game_shows_game_won()
   {
     // A small board, as the game is hard to lose on the normal one
     QtDwsWidget game(2, 2);
@@ -714,11 +732,17 @@ private slots:
     game.show();
     for (int i = 0; i != 4; ++i) QTest::keyClick(&game, Qt::Key_Down);
     QVERIFY(game.GetGame().IsGameOver());
-    // The yellow text
+    // The invitation
+    const QString invitation{QString::fromStdString(Widget::GetInvitation())};
+    QVERIFY(invitation.contains("contact Richel Bilderbeek"));
+    QVERIFY(invitation.contains("describe how you achieved this impossible feat"));
+    QVERIFY(invitation.contains("https://github.com/richelbilderbeek/das_wahre_schlagerfest/issues"));
+    QVERIFY(read("docs/manual.md").contains("https://github.com/richelbilderbeek/das_wahre_schlagerfest/issues"));
+    // The yellow title, in the top half
     game.resize(game.sizeHint());
     const QImage image{game.grab().toImage()};
     int n_yellow{0};
-    for (int x = 0; x != image.width(); ++x) n_yellow += image.pixelColor(x, image.height() / 2) == QColor(Qt::yellow);
+    for (int x = 0; x != image.width(); ++x) n_yellow += image.pixelColor(x, image.height() / 4) == QColor(Qt::yellow);
     QVERIFY(n_yellow > 10);
     for (const Qt::Key key: { Qt::Key_Left, Qt::Key_Right, Qt::Key_Down }) QTest::keyClick(&game, key);
     QVERIFY(game.isVisible());
@@ -809,7 +833,7 @@ private slots:
       QVERIFY(boards[1].startsWith("...V.....\n........."));
       QVERIFY(boards[2].startsWith("....V....\n........."));
       QVERIFY(boards[7].endsWith("....V...."));
-      QVERIFY(!console.GetOutput().contains("Game over"));
+      QVERIFY(!console.GetOutput().contains("Game Won"));
     }
     {
       const Console console;

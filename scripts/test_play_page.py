@@ -20,6 +20,14 @@ N_COLUMNS = 9
 N_ROWS = 5
 SPRITES = {name: cv2.imread(f"DasWahreSchlagerfest{name}.png")
            for name in ("Beer", "Bratwurst", "Smiley")}
+
+# On the board, a beer and a bratwurst have a black border
+BORDER_WIDTH = 4
+SQUARES = {name: sprite.copy() for name, sprite in SPRITES.items()}
+for block in ("Beer", "Bratwurst"):
+    SQUARES[block][:] = 0
+    inside = slice(BORDER_WIDTH, -BORDER_WIDTH)
+    SQUARES[block][inside, inside] = SPRITES[block][inside, inside]
 # How different an image may be, on average, per pixel
 MAX_DIFFERENCE = 20
 
@@ -52,7 +60,7 @@ def read_board(shot):
             square = cv2.resize(square, (TILE_SIZE, TILE_SIZE),
                                 interpolation=cv2.INTER_AREA)
             differences = {name: get_difference(square, sprite)
-                           for name, sprite in SPRITES.items()}
+                           for name, sprite in SQUARES.items()}
             name = min(differences, key=differences.get)
             if differences[name] > MAX_DIFFERENCE:
                 return None

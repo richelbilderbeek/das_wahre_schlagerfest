@@ -6,8 +6,11 @@ Screenshots of the new features of each version, newest first.
 
 New: the beer and the bratwurst have a black border,
 to show that these are blocks in a block game.
+Filling the whole arena, which should be impossible, shows a 'Game Won' screen.
 
 ![Das Wahre Schlagerfest, next version](screenshots/DasWahreSchlagerfest_next_version.png)
+
+![Game Won, next version](screenshots/DasWahreSchlagerfest_next_version_game_won.png)
 
 ## Version 5.2
 

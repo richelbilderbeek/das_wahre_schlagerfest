@@ -13,10 +13,13 @@ The game waits for you: a tile only moves when you move it.
 So, if you want a beer or bratwurst, you can fetch one
 without fear of losing the game!
 
-The game is over when there is no room for a new tile.
-This hardly ever happens: a computer never lost in 20 million random moves.
+The game is lost when the whole arena is filled, so that there is no room for a new tile.
+This should be impossible: a computer never lost in 20 million random moves.
 
 The game can never be won. This is part of the joke.
+Did you get the 'Game Won' screen anyway? Then please
+[contact Richèl Bilderbeek](https://github.com/richelbilderbeek/das_wahre_schlagerfest/issues)
+and describe how you achieved this impossible feat!
 
 ## Joystick
 

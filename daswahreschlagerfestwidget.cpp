@@ -106,6 +106,15 @@ void ribi::dws::Widget::DoDisplay() const
   m_display->DoDisplay(*this);
 }
 
+std::string ribi::dws::Widget::GetInvitation()
+{
+  return
+    "This should be impossible!\n"
+    "Please contact Richel Bilderbeek and\n"
+    "describe how you achieved this impossible feat:\n"
+    "https://github.com/richelbilderbeek/das_wahre_schlagerfest/issues";
+}
+
 void ribi::dws::Widget::PressKey(const ribi::dws::Key key)
 {
   if (m_is_game_over) return;

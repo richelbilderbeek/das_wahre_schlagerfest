@@ -3,6 +3,14 @@
 Das Wahre Schlagerfest is programmed in C++17 using the STL
 and [Qt 6](https://www.qt.io).
 
+## Truly Fun
+
+Das Wahre Schlagerfest is a Truly Fun game.
+The definition of Truly Fun is:
+
+> There is nothing that introduces stress/urgency
+> and whatever you do, you cannot die
+
 ## Build
 
 On Debian or Ubuntu:

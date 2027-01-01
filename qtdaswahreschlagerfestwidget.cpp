@@ -127,13 +127,19 @@ void ribi::dws::QtDwsWidget::paintEvent(QPaintEvent *)
   const QRect board(0, 0, cols * tile_size, rows * tile_size);
   if (m_game.IsGameOver())
   {
-    painter.fillRect(board,QColor(0,0,0,160));
+    painter.fillRect(board,QColor(0,0,0,200));
     QFont font = painter.font();
     font.setPixelSize(std::min(tile_size, board.width() / 6));
     font.setBold(true);
     painter.setFont(font);
     painter.setPen(Qt::yellow);
-    painter.drawText(board,Qt::AlignCenter,"Game over");
+    const QRect top(0, 0, board.width(), board.height() / 2);
+    painter.drawText(top,Qt::AlignCenter,"Game Won");
+    //Small enough to fit the link
+    font.setPixelSize(board.width() / 40);
+    painter.setFont(font);
+    painter.setPen(Qt::white);
+    painter.drawText(top.translated(0, top.height()),Qt::AlignHCenter | Qt::AlignTop,QString::fromStdString(Widget::GetInvitation()));
     return;
   }
   const Cursor& cursor = m_game.GetCursor();

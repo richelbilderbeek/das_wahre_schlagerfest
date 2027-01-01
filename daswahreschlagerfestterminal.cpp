@@ -46,7 +46,7 @@ void ribi::dws::Terminal::Execute(Widget& widget)
     widget.PressKey(key);
   }
   widget.DoDisplay();
-  std::cout << "Game over" << std::endl;
+  std::cout << "Game Won\n" << Widget::GetInvitation() << std::endl;
 }
 
 void ribi::dws::Terminal::OnChanged(const Widget& /* widget */)
